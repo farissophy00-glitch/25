@@ -1,0 +1,792 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Advanced Algebra Challenge | D/Asharf Elsaqa</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+       
+        body {
+            background-color: #f5f7fa;
+            color: #333;
+            line-height: 1.6;
+            padding: 20px;
+            min-height: 100vh;
+        }
+       
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 300px;
+            gap: 20px;
+        }
+       
+        /* Header styling */
+        .header {
+            grid-column: 1 / -1;
+            background: linear-gradient(135deg, #0b3b5f, #1b4f72, #2c6e9e);
+            color: white;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+            margin-bottom: 20px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+       
+        .header::before {
+            content: "";
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(45deg, transparent 30%, rgba(255,255,255,0.1) 50%, transparent 70%);
+            transform: rotate(30deg);
+            animation: shine 3s infinite linear;
+        }
+       
+        @keyframes shine {
+            0% { transform: rotate(30deg) translateX(-100%); }
+            100% { transform: rotate(30deg) translateX(100%); }
+        }
+       
+        .main-title {
+            font-size: 2.8rem;
+            font-weight: 900;
+            letter-spacing: 1px;
+            margin-bottom: 5px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+            position: relative;
+            z-index: 1;
+        }
+       
+        .subtitle {
+            font-size: 1.4rem;
+            font-weight: 300;
+            margin-bottom: 15px;
+            opacity: 0.9;
+            position: relative;
+            z-index: 1;
+        }
+       
+        .instructors {
+            font-size: 1rem;
+            background: rgba(0, 0, 0, 0.2);
+            padding: 10px 20px;
+            border-radius: 20px;
+            display: inline-block;
+            position: relative;
+            z-index: 1;
+            margin-top: 10px;
+        }
+       
+        .timer-container {
+            background: rgba(0, 0, 0, 0.3);
+            padding: 12px 25px;
+            border-radius: 50px;
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            font-weight: bold;
+            font-size: 1.5rem;
+            margin-top: 15px;
+            position: relative;
+            z-index: 1;
+            border: 2px solid rgba(255, 255, 255, 0.2);
+        }
+       
+        .timer-container.warning {
+            background: rgba(255, 165, 0, 0.3);
+            border-color: rgba(255, 165, 0, 0.5);
+            color: #FFD700;
+        }
+       
+        .timer-container.danger {
+            background: rgba(255, 0, 0, 0.3);
+            border-color: rgba(255, 0, 0, 0.5);
+            color: #FF6666;
+            animation: pulse 1s infinite;
+        }
+       
+        @keyframes pulse {
+            0% { opacity: 1; }
+            50% { opacity: 0.7; }
+            100% { opacity: 1; }
+        }
+       
+        /* Exam section styling */
+        .exam-section {
+            background: white;
+            border-radius: 10px;
+            padding: 30px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+            margin-bottom: 20px;
+            border-top: 5px solid #0b3b5f;
+        }
+       
+        .section-title {
+            color: #0b3b5f;
+            border-bottom: 2px solid #eaeaea;
+            padding-bottom: 10px;
+            margin-bottom: 25px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+       
+        .question {
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid #eaeaea;
+        }
+       
+        .question:last-child {
+            border-bottom: none;
+        }
+       
+        .question-number {
+            display: inline-block;
+            background: #0b3b5f;
+            color: white;
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            text-align: center;
+            line-height: 36px;
+            margin-right: 15px;
+            font-weight: bold;
+            font-size: 1.1rem;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+        }
+       
+        .question-text {
+            font-size: 1.1rem;
+            margin: 15px 0;
+            line-height: 1.8;
+        }
+       
+        .math-expr, .math-format {
+            font-family: 'Cambria Math', 'Times New Roman', serif;
+            font-size: 1.2rem;
+        }
+       
+        .options {
+            margin: 25px 0;
+        }
+       
+        .option {
+            margin: 12px 0;
+            padding: 14px 18px;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-size: 1.05rem;
+        }
+       
+        .option:hover {
+            background: #f9f9f9;
+            border-color: #0b3b5f;
+            transform: translateX(5px);
+        }
+       
+        .option.selected {
+            background: #e3f0fa;
+            border-color: #0b3b5f;
+            font-weight: bold;
+            box-shadow: 0 2px 8px rgba(11, 59, 95, 0.1);
+        }
+       
+        .option.correct {
+            background: #e7f7e7;
+            border-color: #27ae60;
+            box-shadow: 0 2px 8px rgba(39, 174, 96, 0.1);
+        }
+       
+        .option.incorrect {
+            background: #fdeaea;
+            border-color: #e74c3c;
+            box-shadow: 0 2px 8px rgba(231, 76, 60, 0.1);
+        }
+       
+        /* Sidebar styling */
+        .sidebar {
+            background: white;
+            border-radius: 10px;
+            padding: 20px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+            height: fit-content;
+            position: sticky;
+            top: 20px;
+            border-top: 5px solid #0b3b5f;
+        }
+       
+        .question-nav {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 10px;
+            margin: 20px 0;
+        }
+       
+        .nav-btn {
+            width: 42px;
+            height: 42px;
+            border-radius: 8px;
+            border: 2px solid #eaeaea;
+            background: white;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s;
+            font-size: 1rem;
+        }
+       
+        .nav-btn:hover {
+            background: #e3f0fa;
+            border-color: #0b3b5f;
+            transform: scale(1.05);
+        }
+       
+        .nav-btn.active {
+            background: #0b3b5f;
+            color: white;
+            border-color: #0b3b5f;
+            transform: scale(1.1);
+        }
+       
+        .nav-btn.answered {
+            background: #e3f0fa;
+            border-color: #0b3b5f;
+        }
+       
+        .exam-controls {
+            margin-top: 25px;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+       
+        .control-btn {
+            padding: 14px;
+            border-radius: 8px;
+            border: none;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-size: 1.1rem;
+        }
+       
+        .submit-btn {
+            background: linear-gradient(to right, #27ae60, #219653);
+            color: white;
+            box-shadow: 0 4px 8px rgba(39, 174, 96, 0.3);
+        }
+       
+        .submit-btn:hover {
+            background: linear-gradient(to right, #219653, #1e8449);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 12px rgba(39, 174, 96, 0.4);
+        }
+       
+        .download-btn {
+            background: linear-gradient(to right, #3498db, #2980b9);
+            color: white;
+            box-shadow: 0 4px 8px rgba(52, 152, 219, 0.3);
+        }
+       
+        .download-btn:hover {
+            background: linear-gradient(to right, #2980b9, #2573a7);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 12px rgba(52, 152, 219, 0.4);
+        }
+       
+        .results-panel {
+            background: #f8f9fa;
+            border-radius: 8px;
+            padding: 20px;
+            margin-top: 20px;
+            border-left: 4px solid #0b3b5f;
+        }
+       
+        .score-display {
+            font-size: 1.3rem;
+            font-weight: bold;
+            color: #0b3b5f;
+            margin: 10px 0;
+        }
+       
+        .progress-bar {
+            height: 12px;
+            background: #eaeaea;
+            border-radius: 6px;
+            margin: 15px 0;
+            overflow: hidden;
+        }
+       
+        .progress {
+            height: 100%;
+            background: linear-gradient(to right, #0b3b5f, #2c6e9e);
+            width: 0%;
+            transition: width 0.5s;
+        }
+       
+        .footer {
+            grid-column: 1 / -1;
+            text-align: center;
+            margin-top: 30px;
+            color: #777;
+            font-size: 0.9rem;
+            padding-top: 20px;
+            border-top: 1px solid #ddd;
+        }
+       
+        sup, .sup {
+            vertical-align: super;
+            font-size: 0.8em;
+            line-height: 0;
+        }
+       
+        sub, .sub {
+            vertical-align: sub;
+            font-size: 0.8em;
+            line-height: 0;
+        }
+       
+        .difficulty-badge {
+            display: inline-block;
+            background: #0b3b5f;
+            color: white;
+            padding: 3px 10px;
+            border-radius: 12px;
+            font-size: 0.75rem;
+            margin-left: 10px;
+            vertical-align: middle;
+        }
+       
+        @media (max-width: 992px) {
+            .container {
+                grid-template-columns: 1fr;
+            }
+            .sidebar {
+                position: static;
+            }
+            .main-title {
+                font-size: 2.2rem;
+            }
+        }
+       
+        .explanation {
+            margin-top: 15px;
+            padding: 12px;
+            background-color: #f8f9fa;
+            border-radius: 8px;
+            font-size: 0.95rem;
+            border-left: 3px solid #0b3b5f;
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <div class="header">
+        <div class="main-title">
+            <i class="fas fa-chalkboard-teacher"></i> Advanced Algebra Challenge
+        </div>
+        <div class="subtitle">Master Quadratic & Polynomial Skills</div>
+        <div class="instructors">
+            <strong>Instructor:</strong> <span class="instructor-name">D/Asharf Elsaqa</span>
+        </div>
+        <div class="timer-container" id="timer">
+            <i class="fas fa-clock"></i>
+            <span id="time-display">60:00</span>
+        </div>
+    </div>
+   
+    <div class="exam-content">
+        <div class="exam-section">
+            <div class="section-title">
+                <h2>Algebra Mastery Test</h2>
+                <span id="answered-count">0/16 answered</span>
+            </div>
+            <div class="test-instructions" style="background-color:#eef5fc; padding:15px; border-radius:8px; margin-bottom:20px;">
+                <i class="fas fa-info-circle"></i> <strong>Instructions:</strong> Solve each problem without a calculator. Select the correct answer. After submission, detailed solutions appear.
+            </div>
+            <div id="questions-container"></div>
+        </div>
+    </div>
+   
+    <div class="sidebar">
+        <h3><i class="fas fa-compass"></i> Question Navigation</h3>
+        <div class="question-nav" id="question-nav"></div>
+        <div class="exam-controls">
+            <button class="control-btn submit-btn" id="submit-exam">
+                <i class="fas fa-flag-checkered"></i> Complete Challenge
+            </button>
+            <button class="control-btn download-btn" id="download-results" style="display: none;">
+                <i class="fas fa-download"></i> Download Results
+            </button>
+        </div>
+        <div class="results-panel">
+            <h4><i class="fas fa-chart-line"></i> Progress</h4>
+            <div class="start-time" id="start-time-display">
+                <i class="fas fa-hourglass-start"></i> Started: <span id="start-time-text">Loading...</span>
+            </div>
+            <div class="progress-bar">
+                <div class="progress" id="exam-progress"></div>
+            </div>
+            <div class="score-display">
+                <i class="fas fa-star"></i> Score: <span id="current-score">0</span>/16
+            </div>
+            <p id="score-message">Complete the challenge to see your score</p>
+        </div>
+    </div>
+   
+    <div class="footer">
+        <p>© 2025 Advanced Algebra Challenge | Designed by D/Asharf Elsaqa</p>
+        <p>Precision • Logic • Mastery</p>
+    </div>
+</div>
+
+<script>
+    // ---------- QUESTIONS (16 problems, exactly as from images, formatted with HTML sup/sub) ----------
+    const examQuestions = [
+        { // 1
+            id: 1,
+            question: `If the equation <span class="math-format">\\(\\frac{2}{9}x^2 + \\frac{8}{3}x - 7 = 3\\)</span> has solutions <span class="math-format">x<sub>1</sub></span> and <span class="math-format">x<sub>2</sub></span>, what is the product of <span class="math-format">x<sub>1</sub></span> and <span class="math-format">x<sub>2</sub></span>? <span class="difficulty-badge">Weak</span>`,
+            options: ["-45", "-15", "-5", "3"],
+            correct: 0,
+            explanation: "Multiply both sides by 9: 2x² + 24x - 63 = 27 → 2x² + 24x - 90 = 0 → divide by 2: x² + 12x - 45 = 0. Product of roots = c/a = -45."
+        },
+        { // 2
+            id: 2,
+            question: `What is the vertex form of the function <span class="math-format">f(x) = 3x<sup>2</sup> - 9x + 1</span>? <span class="difficulty-badge">Weak</span>`,
+            options: ["3(x - 3/2)<sup>2</sup> - 23/4", "3(x - 3/2)<sup>2</sup> + 23/4", "3(x + 3/2)<sup>2</sup> - 23/4", "3(x + 3/2)<sup>2</sup> + 23/4"],
+            correct: 0,
+            explanation: "Complete square: 3(x² - 3x) + 1 = 3[(x - 3/2)² - 9/4] + 1 = 3(x-3/2)² - 27/4 + 1 = 3(x-3/2)² - 23/4."
+        },
+        { // 3
+            id: 3,
+            question: `What is the product of the solutions of <span class="math-format">x<sup>3</sup> - 4x<sup>2</sup> - 7x + 10 = 0</span>? <span class="difficulty-badge">Weak</span>`,
+            options: ["-10", "-12", "14", "5"],
+            correct: 0,
+            explanation: "For cubic ax³+bx²+cx+d=0, product of roots = -d/a. Here a=1, d=10 → product = -10."
+        },
+        { // 4
+            id: 4,
+            question: `Which of the following are the roots of the equation <span class="math-format">2x<sup>2</sup> + 4x - 3 = 0</span>? <span class="difficulty-badge">Mid</span>`,
+            options: ["(-2 ± √10)/2", "-2 ± √5", "-1 ± √10", "-1 ± 2√10"],
+            correct: 0,
+            explanation: "Discriminant = 16 + 24 = 40 → √40 = 2√10. Roots = (-4 ± 2√10)/4 = (-2 ± √10)/2."
+        },
+        { // 5
+            id: 5,
+            question: `How many real values of <span class="math-format">x</span> satisfy the quadratic equation <span class="math-format">9x<sup>2</sup> - 12x + 4 = 0</span>? <span class="difficulty-badge">Mid</span>`,
+            options: ["0", "1", "2", "4"],
+            correct: 1,
+            explanation: "Discriminant = 144 - 144 = 0 → one double real root."
+        },
+        { // 6
+            id: 6,
+            question: `If <span class="math-format">m<sup>2</sup> - 6m + 8 = 0</span>, what is one possible value of <span class="math-format">1/m</span>? <span class="difficulty-badge">Mid</span>`,
+            options: ["1/2", "1/4", "1", "2"],
+            correct: 0,
+            explanation: "Solve: (m-2)(m-4)=0 → m=2 or m=4 → 1/m = 1/2 or 1/4. 1/2 is a valid option."
+        },
+        { // 7
+            id: 7,
+            question: `The graph of a parabola in the xy-plane has x-intercepts at <span class="math-format">3/5</span> and <span class="math-format">-1/2</span>. Which of the following could be the equation of the parabola? <span class="difficulty-badge">Mid</span>`,
+            options: ["y = (5x - 1)(2x + 3)", "y = (5x + 1)(2x - 3)", "y = (5x - 3)(2x + 1)", "y = (5x + 3)(2x - 1)"],
+            correct: 2,
+            explanation: "Intercepts mean factors: (x - 3/5)(x + 1/2)=0 → multiply by 5 and 2: (5x-3)(2x+1)=0 → y = (5x-3)(2x+1)."
+        },
+        { // 8
+            id: 8,
+            question: `What is the sum of the solutions to <span class="math-format">2x<sup>2</sup> - 6x + 2 = 0</span>? <span class="difficulty-badge">Mid</span>`,
+            options: ["-3", "-1", "1", "3"],
+            correct: 3,
+            explanation: "Sum = -b/a = -(-6)/2 = 3."
+        },
+        { // 9
+            id: 9,
+            question: `<span class="math-format">x<sup>2</sup> - 5x + c = 0</span>. In the quadratic equation above, c is a constant. If the equation has two solutions for x, one of which is -3, what is the value of the other solution? <span class="difficulty-badge">Mid</span>`,
+            options: ["-8", "-2", "2", "8"],
+            correct: 3,
+            explanation: "Sum of roots = 5. One root = -3 → other = 5 - (-3) = 8."
+        },
+        { // 10
+            id: 10,
+            question: `What is the product of the solutions of the equation <span class="math-format">x<sup>2</sup> - 3x = -2</span>? <span class="difficulty-badge">Grid-in style</span>`,
+            options: ["1", "2", "3", "4"],
+            correct: 1,
+            explanation: "Rewrite: x² - 3x + 2 = 0 → product = c/a = 2."
+        },
+        { // 11
+            id: 11,
+            question: `<span class="math-format">5(x<sup>2</sup> - 6) = x<sup>2</sup> + 34</span>. What are the solutions to the equation above? <span class="difficulty-badge">Mid</span>`,
+            options: ["-√34 and √34", "-2√6 and 2√6", "-6 and 6", "-4 and 4"],
+            correct: 3,
+            explanation: "5x² - 30 = x² + 34 → 4x² = 64 → x² = 16 → x = ±4."
+        },
+        { // 12
+            id: 12,
+            question: `Which of the following is the sum of roots and their product of the equation <span class="math-format">y = x<sup>2</sup> - 7x + 4</span>? <span class="difficulty-badge">Mid</span>`,
+            options: ["7", "4", "3", "11"],
+            correct: 3,
+            explanation: "Sum of roots = 7, product = 4. Sum+product = 11."
+        },
+        { // 13
+            id: 13,
+            question: `The parabola of equation <span class="math-format">y = ax<sup>2</sup> + 1</span> with <span class="math-format">a < 0</span> intersects the x axis in: <span class="difficulty-badge">Weak</span>`,
+            options: ["3 points", "2 points", "1 point", "No points"],
+            correct: 3,
+            explanation: "Vertex at (0,1) and opens downward (a<0). Maximum y=1 >0, so never touches x-axis → no intersection."
+        },
+        { // 14
+            id: 14,
+            question: `Which of the following are roots of the equation <span class="math-format">3x<sup>2</sup> - 6x - 5 = 0</span>? <span class="difficulty-badge">Weak</span>`,
+            options: ["1 ± 2√6", "(1 ± 2√2)/3", "(3 ± 2√2)/3", "(3 ± 2√6)/3"],
+            correct: 3,
+            explanation: "Discriminant = 36 + 60 = 96 = 16·6 → √96 = 4√6. Roots = (6 ± 4√6)/(6) = (3 ± 2√6)/3."
+        },
+        { // 15
+            id: 15,
+            question: `If <span class="math-format">(x + 3)(x - 3) = 91</span>, what is the value of <span class="math-format">x<sup>2</sup></span>? <span class="difficulty-badge">Weak</span>`,
+            options: ["81", "100", "121", "144"],
+            correct: 1,
+            explanation: "x² - 9 = 91 → x² = 100."
+        },
+        { // 16
+            id: 16,
+            question: `Which quadratic equation has a sum of solutions -8 and the product of the solutions 15? <span class="difficulty-badge">Weak</span>`,
+            options: ["x² + 8x + 15", "3x² - 10x + 8", "3x² + 10x - 8", "-3x² - 10x - 8"],
+            correct: 0,
+            explanation: "Sum = -b/a = -8 → b=8, product = c/a = 15 → c=15. Standard form x² + 8x + 15."
+        }
+    ];
+
+    const TOTAL_QS = examQuestions.length;
+    let userAnswers = new Array(TOTAL_QS).fill(null);
+    let examStarted = false;
+    let timeRemaining = 60 * 60;
+    let timerInterval;
+    let currentQuestionIndex = 0;
+    let examSubmitted = false;
+    let examStartTime = null;
+
+    // DOM elements
+    const timerDisplay = document.getElementById('time-display');
+    const timerContainer = document.getElementById('timer');
+    const questionsContainer = document.getElementById('questions-container');
+    const questionNav = document.getElementById('question-nav');
+    const answeredCountSpan = document.getElementById('answered-count');
+    const examProgressDiv = document.getElementById('exam-progress');
+    const currentScoreSpan = document.getElementById('current-score');
+    const scoreMessagePara = document.getElementById('score-message');
+    const submitBtn = document.getElementById('submit-exam');
+    const downloadBtn = document.getElementById('download-results');
+    const startTimeSpan = document.getElementById('start-time-text');
+
+    function recordStartTime() {
+        const storageKey = 'algebra_challenge_start';
+        const stored = localStorage.getItem(storageKey);
+        if (stored) {
+            examStartTime = new Date(stored);
+        } else {
+            examStartTime = new Date();
+            localStorage.setItem(storageKey, examStartTime.toISOString());
+        }
+        startTimeSpan.textContent = examStartTime.toLocaleTimeString([], {hour:'2-digit', minute:'2-digit'});
+    }
+
+    function renderQuestions() {
+        questionsContainer.innerHTML = '';
+        examQuestions.forEach((q, idx) => {
+            const qDiv = document.createElement('div');
+            qDiv.className = 'question';
+            qDiv.id = `question-${idx}`;
+            let optsHtml = '';
+            q.options.forEach((opt, optIdx) => {
+                const isSelected = (userAnswers[idx] === optIdx);
+                optsHtml += `<div class="option ${isSelected ? 'selected' : ''}" data-q="${idx}" data-opt="${optIdx}">
+                                ${String.fromCharCode(65+optIdx)}. <span class="math-format">${opt}</span>
+                            </div>`;
+            });
+            qDiv.innerHTML = `
+                <div class="question-header">
+                    <span class="question-number">${q.id}</span>
+                    <strong>Question ${q.id}</strong>
+                </div>
+                <div class="question-text math-format">
+                    ${q.question}
+                </div>
+                <div class="options">${optsHtml}</div>
+            `;
+            questionsContainer.appendChild(qDiv);
+        });
+        document.querySelectorAll('.option').forEach(opt => {
+            opt.addEventListener('click', handleOptionClick);
+        });
+        showQuestion(currentQuestionIndex);
+    }
+
+    function renderNavigation() {
+        questionNav.innerHTML = '';
+        examQuestions.forEach((q, idx) => {
+            const btn = document.createElement('button');
+            btn.className = 'nav-btn';
+            if (idx === currentQuestionIndex) btn.classList.add('active');
+            if (userAnswers[idx] !== null) btn.classList.add('answered');
+            btn.textContent = q.id;
+            btn.addEventListener('click', () => showQuestion(idx));
+            questionNav.appendChild(btn);
+        });
+    }
+
+    function showQuestion(index) {
+        document.querySelectorAll('.question').forEach(q => q.style.display = 'none');
+        const target = document.getElementById(`question-${index}`);
+        if (target) target.style.display = 'block';
+        document.querySelectorAll('.nav-btn').forEach((btn, i) => {
+            btn.classList.remove('active');
+            if (i === index) btn.classList.add('active');
+        });
+        currentQuestionIndex = index;
+    }
+
+    function handleOptionClick(e) {
+        if (examSubmitted) return;
+        const targetOpt = e.target.closest('.option');
+        if (!targetOpt) return;
+        const qIdx = parseInt(targetOpt.dataset.q);
+        const optIdx = parseInt(targetOpt.dataset.opt);
+        userAnswers[qIdx] = optIdx;
+        const qDiv = document.getElementById(`question-${qIdx}`);
+        qDiv.querySelectorAll('.option').forEach((opt, i) => {
+            opt.classList.remove('selected');
+            if (i === optIdx) opt.classList.add('selected');
+        });
+        const navBtns = document.querySelectorAll('.nav-btn');
+        if (navBtns[qIdx]) navBtns[qIdx].classList.add('answered');
+        updateProgress();
+    }
+
+    function updateProgress() {
+        const answered = userAnswers.filter(a => a !== null).length;
+        const percent = (answered / TOTAL_QS) * 100;
+        answeredCountSpan.textContent = `${answered}/${TOTAL_QS} answered`;
+        examProgressDiv.style.width = `${percent}%`;
+        if (examSubmitted) {
+            let score = 0;
+            userAnswers.forEach((ans, i) => { if (ans === examQuestions[i].correct) score++; });
+            currentScoreSpan.textContent = score;
+            const percentScore = (score/TOTAL_QS*100).toFixed(1);
+            let msg = `You scored ${score}/${TOTAL_QS} (${percentScore}%). `;
+            if (percentScore >= 90) msg += "🏆 Excellent! Perfect algebra command.";
+            else if (percentScore >= 75) msg += "🎯 Very good! Review the solutions to perfect.";
+            else if (percentScore >= 60) msg += "📈 Good effort. Study the explanations.";
+            else msg += "📚 Keep practicing! Use the solutions to learn.";
+            scoreMessagePara.innerHTML = msg;
+            downloadBtn.style.display = 'block';
+        }
+    }
+
+    function startTimer() {
+        if (examStarted) return;
+        examStarted = true;
+        updateTimerDisplay();
+        timerInterval = setInterval(() => {
+            if (!examSubmitted && timeRemaining > 0) {
+                timeRemaining--;
+                updateTimerDisplay();
+                if (timeRemaining <= 0) submitExam();
+            }
+        }, 1000);
+    }
+
+    function updateTimerDisplay() {
+        const mins = Math.floor(timeRemaining / 60);
+        const secs = timeRemaining % 60;
+        timerDisplay.textContent = `${mins.toString().padStart(2,'0')}:${secs.toString().padStart(2,'0')}`;
+        timerContainer.classList.remove('warning','danger');
+        if (timeRemaining < 20*60) timerContainer.classList.add('warning');
+        if (timeRemaining < 10*60) timerContainer.classList.add('danger');
+    }
+
+    function submitExam() {
+        if (examSubmitted) return;
+        clearInterval(timerInterval);
+        examSubmitted = true;
+        examQuestions.forEach((q, idx) => {
+            const qDiv = document.getElementById(`question-${idx}`);
+            const opts = qDiv.querySelectorAll('.option');
+            opts.forEach((opt, optIdx) => {
+                if (optIdx === q.correct) opt.classList.add('correct');
+                else if (userAnswers[idx] === optIdx && userAnswers[idx] !== q.correct) opt.classList.add('incorrect');
+            });
+            const explDiv = document.createElement('div');
+            explDiv.className = 'explanation';
+            explDiv.innerHTML = `<strong><i class="fas fa-lightbulb"></i> Solution:</strong> <span class="math-format">${q.explanation}</span>`;
+            qDiv.appendChild(explDiv);
+        });
+        updateProgress();
+        submitBtn.disabled = true;
+        submitBtn.innerHTML = '<i class="fas fa-check-circle"></i> Challenge Completed';
+        submitBtn.style.background = 'linear-gradient(to right, #0b3b5f, #2c6e9e)';
+        window.scrollTo({top: 0, behavior: 'smooth'});
+    }
+
+    function downloadResults() {
+        if (!examSubmitted) return;
+        let score = 0;
+        userAnswers.forEach((a,i) => { if (a === examQuestions[i].correct) score++; });
+        const endTime = new Date();
+        const timeTaken = 60*60 - timeRemaining;
+        const minutesTaken = Math.floor(timeTaken/60);
+        const secondsTaken = timeTaken % 60;
+        let content = `ADVANCED ALGEBRA CHALLENGE - OFFICIAL RESULTS\n`;
+        content += `================================================\n`;
+        content += `Instructor: D/Asharf Elsaqa\n`;
+        content += `Started: ${examStartTime.toLocaleString()}\n`;
+        content += `Completed: ${endTime.toLocaleString()}\n`;
+        content += `Time taken: ${minutesTaken} min ${secondsTaken} sec\n`;
+        content += `Final Score: ${score}/${TOTAL_QS} (${(score/TOTAL_QS*100).toFixed(1)}%)\n\n`;
+        content += `DETAILED ANSWER KEY:\n`;
+        examQuestions.forEach((q, i) => {
+            const plainQuestion = q.question.replace(/<[^>]*>/g, '').replace(/&nbsp;/g, ' ');
+            content += `\nQ${q.id}: ${plainQuestion}\n`;
+            content += `Your answer: ${userAnswers[i] !== null ? q.options[userAnswers[i]].replace(/<[^>]*>/g,'') : 'Not answered'}\n`;
+            content += `Correct answer: ${q.options[q.correct].replace(/<[^>]*>/g,'')}\n`;
+            content += `Explanation: ${q.explanation.replace(/<[^>]*>/g,'')}\n`;
+            content += `----------------------------------------\n`;
+        });
+        const blob = new Blob([content], {type: 'text/plain'});
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `Algebra_Results_${endTime.toISOString().slice(0,10)}.txt`;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+        recordStartTime();
+        renderQuestions();
+        renderNavigation();
+        updateProgress();
+        startTimer();
+        submitBtn.addEventListener('click', submitExam);
+        downloadBtn.addEventListener('click', downloadResults);
+    });
+</script>
+</body>
+</html>
